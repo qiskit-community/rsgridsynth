@@ -385,8 +385,8 @@ impl Ellipse {
     pub fn bbox(&self) -> Rectangle {
         let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
         let sqrt_det = self.sqrt_det();
-        let w = ctx.sqrt(self.d().repr()).value() / &sqrt_det;
-        let h = ctx.sqrt(self.a().repr()).value() / &sqrt_det;
+        let w = ctx.sqrt(self.d().repr()).unwrap().value() / &sqrt_det;
+        let h = ctx.sqrt(self.a().repr()).unwrap().value() / &sqrt_det;
         let px_minus_w = self.px() - &w;
         let px_plus_w = self.px() + &w;
         let py_minus_h = self.py() - &h;
@@ -400,7 +400,7 @@ impl Ellipse {
     pub fn sqrt_det(&self) -> FBig<HalfEven> {
         let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
         let det = self.d() * self.a() - self.b().powi(IBig::from(2));
-        ctx.sqrt(det.repr()).value()
+        ctx.sqrt(det.repr()).unwrap().value()
     }
 
     pub fn area(&self) -> FBig<HalfEven> {
@@ -410,7 +410,7 @@ impl Ellipse {
     pub fn normalize(&self) -> Self {
         let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
         let factor = self.sqrt_det();
-        let factor_sqrt = ctx.sqrt(factor.repr()).value();
+        let factor_sqrt = ctx.sqrt(factor.repr()).unwrap().value();
         Ellipse::new(self.d.clone() / factor, self.p.clone() * factor_sqrt)
     }
 }

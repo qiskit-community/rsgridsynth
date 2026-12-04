@@ -5,14 +5,13 @@ use crate::common::{fb_with_prec, get_prec_bits, ib_to_bf_prec};
 use dashu_float::round::mode;
 use dashu_float::Context;
 use dashu_float::{round::mode::HalfEven, FBig};
-use dashu_int::ops::SquareRoot;
 use dashu_int::IBig;
 use std::cmp::Ordering;
 
 pub fn sqrt2() -> FBig<HalfEven> {
     let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
     let x = ib_to_bf_prec(IBig::from(2));
-    let a: FBig<HalfEven> = ctx.sqrt(x.repr()).value();
+    let a: FBig<HalfEven> = ctx.sqrt(x.repr()).unwrap().value();
     a
 }
 
@@ -20,7 +19,7 @@ pub fn sqrt2() -> FBig<HalfEven> {
 pub fn sqrt_fbig(x: &FBig<HalfEven>) -> FBig<HalfEven> {
     let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
     let x = fb_with_prec(x.clone());
-    let sx: FBig<HalfEven> = ctx.sqrt(x.repr()).value();
+    let sx: FBig<HalfEven> = ctx.sqrt(x.repr()).unwrap().value();
     sx
 }
 
@@ -33,7 +32,7 @@ pub fn ntz(n: &IBig) -> i64 {
 
 pub fn log(x: FBig<HalfEven>) -> FBig<HalfEven> {
     let ctx: Context<mode::HalfEven> = Context::<mode::HalfEven>::new(get_prec_bits());
-    ctx.ln(x.repr()).value()
+    ctx.ln(x.repr(), None).unwrap().value()
 }
 
 pub fn sign(x: FBig<HalfEven>) -> i8 {
