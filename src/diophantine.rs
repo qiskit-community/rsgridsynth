@@ -9,6 +9,7 @@ use dashu_int::{IBig, UBig};
 use log::warn;
 use once_cell::sync::Lazy;
 use rand::Rng;
+use rand::RngExt;
 use std::sync::{LazyLock, Mutex};
 use std::time::Instant;
 use std::{

@@ -134,7 +134,7 @@ mod tests {
     use dashu_float::round::mode::HalfEven;
     use dashu_float::FBig;
     use dashu_int::ops::Abs;
-    use rand::Rng;
+    use rand::RngExt;
     use serial_test::serial;
     use std::f64::consts::PI as PI_F64;
 
